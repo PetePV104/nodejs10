@@ -1,0 +1,43 @@
+<div class="container">
+  <button class="btn btn-back" (click)="goBack()">← Back to Products</button>
+
+  <div *ngIf="loading$ | async" class="loading">⏳ Loading product details...</div>
+
+  <div *ngIf="product$ | async as product" class="product-details">
+    <div class="product-header">
+      <h1>{{ product.name }}</h1>
+      <span class="category-badge">{{ product.category }}</span>
+    </div>
+
+    <div class="product-body">
+      <div class="price-section">
+        <h2 class="price">${{ product.price }}</h2>
+        <span class="rating">⭐ {{ product.rating }} / 5</span>
+      </div>
+
+      <div class="description-section">
+        <h3>Description</h3>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="details-section">
+        <h3>Product Details</h3>
+        <ul class="details-list">
+          <li><strong>Product ID:</strong> #{{ product.id }}</li>
+          <li><strong>Category:</strong> {{ product.category }}</li>
+          <li><strong>Price:</strong> ${{ product.price }}</li>
+          <li><strong>Rating:</strong> {{ product.rating }} stars</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-success">🛒 Add to Cart</button>
+        <button class="btn btn-primary" (click)="goBack()">🔄 View More Products</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!(product$ | async)" class="not-found">
+    ⚠️ Product not found. <a (click)="goBack()">Go back to products</a>
+  </div>
+</div>

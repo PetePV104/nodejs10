@@ -1,0 +1,40 @@
+<div class="container">
+  <h2>Products 🛒</h2>
+
+  <div class="search-bar">
+    <input
+      [(ngModel)]="searchValue"
+      (input)="onSearchChange($event.target.value)"
+      placeholder="Search products..."
+      class="search-input"
+    />
+  </div>
+
+  <div class="filters">
+    <button (click)="filterByCategory('electronics')" class="btn btn-primary">
+      📱 Electronics
+    </button>
+    <button (click)="filterByCategory('wearables')" class="btn btn-secondary">⌚ Wearables</button>
+    <button (click)="clearFilters()" class="btn btn-danger">✕ Clear Filters</button>
+  </div>
+
+  <div *ngIf="loading$ | async" class="loading">⏳ Loading products...</div>
+
+  <ul class="products-list">
+    <li *ngFor="let p of products$ | async" class="product-card" (click)="goToDetails(p.id)">
+      <div class="product-info">
+        <h3>{{ p.name }}</h3>
+        <p class="category">{{ p.category }}</p>
+        <p class="description">{{ p.description }}</p>
+        <div class="product-meta">
+          <span class="price">${{ p.price }}</span>
+          <span class="rating">⭐ {{ p.rating }}</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <div *ngIf="(products$ | async)?.length === 0" class="no-results">
+    No products found. Try adjusting your filters.
+  </div>
+</div>
